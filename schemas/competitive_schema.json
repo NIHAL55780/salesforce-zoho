@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "Competitor": {
+      "properties": {
+        "company": {
+          "enum": [
+            "Salesforce",
+            "Zoho"
+          ],
+          "title": "Company",
+          "type": "string"
+        },
+        "product": {
+          "enum": [
+            "Sales Cloud",
+            "Zoho CRM"
+          ],
+          "title": "Product",
+          "type": "string"
+        },
+        "plans": {
+          "items": {
+            "$ref": "#/$defs/Plan"
+          },
+          "title": "Plans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "company",
+        "product",
+        "plans"
+      ],
+      "title": "Competitor",
+      "type": "object"
+    },
+    "Feature": {
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "availability": {
+          "enum": [
+            "included",
+            "limited",
+            "addon",
+            "not_included",
+            "unknown"
+          ],
+          "title": "Availability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "availability"
+      ],
+      "title": "Feature",
+      "type": "object"
+    },
+    "Plan": {
+      "properties": {
+        "plan_name": {
+          "minLength": 1,
+          "title": "Plan Name",
+          "type": "string"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "billing_period": {
+          "enum": [
+            "monthly",
+            "annual",
+            "one_time",
+            "usage_based",
+            "unknown"
+          ],
+          "title": "Billing Period",
+          "type": "string"
+        },
+        "billing_commitment": {
+          "enum": [
+            "monthly",
+            "annual",
+            "unknown"
+          ],
+          "title": "Billing Commitment",
+          "type": "string"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/Feature"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "ai_features": {
+          "items": {
+            "$ref": "#/$defs/Feature"
+          },
+          "title": "Ai Features",
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "plan_name",
+        "billing_period",
+        "billing_commitment",
+        "features",
+        "ai_features",
+        "source"
+      ],
+      "title": "Plan",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "url": {
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "official",
+            "third_party"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "source_type",
+        "evidence"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "minLength": 1,
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "competitors": {
+      "items": {
+        "$ref": "#/$defs/Competitor"
+      },
+      "title": "Competitors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "retrieved_at",
+    "competitors"
+  ],
+  "title": "CompetitiveSnapshot",
+  "type": "object"
+}
